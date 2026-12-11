@@ -27,4 +27,4 @@ Homestead.yaml
 Thumbs.db
 
 /storage/logs/*
-/bootstrap/cache/*.php
+/bootstrap/cache/*.php.env.local-backup
