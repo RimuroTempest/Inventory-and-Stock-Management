@@ -15,7 +15,7 @@
             <div><p class="text-sm font-semibold text-muted">Received today</p><p class="font-display text-3xl font-bold tabular-nums">{{ number_format($todayIn) }} <span class="text-base font-semibold text-muted">units</span></p></div>
         </div>
         <div class="flex items-center gap-4 rounded-2xl border border-line bg-white p-5 shadow-card">
-            <span class="grid size-12 place-items-center rounded-xl bg-brand-50 text-brand-700"><x-heroicon-o-arrow-up-tray class="size-6" /></span>
+            <span class="grid size-12 place-items-center rounded-xl bg-info-50 text-info-700"><x-heroicon-o-arrow-up-tray class="size-6" /></span>
             <div><p class="text-sm font-semibold text-muted">Issued today</p><p class="font-display text-3xl font-bold tabular-nums">{{ number_format($todayOut) }} <span class="text-base font-semibold text-muted">units</span></p></div>
         </div>
     </div>
@@ -50,7 +50,7 @@
                     <td><a href="{{ route('stock.show', $t) }}" class="font-semibold hover:underline">{{ $t->reference_no }}</a></td>
                     <td>{{ $t->product->name }}<p class="text-xs text-muted">{{ $t->product->sku }}</p></td>
                     <td><x-ui.badge :tone="$t->type->tone()" dot>{{ $t->type->label() }}</x-ui.badge></td>
-                    <td class="text-right font-semibold tabular-nums {{ $t->type->value === 'in' ? 'text-mint-700' : 'text-brand-700' }}">{{ $t->type->value === 'in' ? '+' : '−' }}{{ number_format($t->quantity) }}</td>
+                    <td class="text-right font-semibold tabular-nums {{ $t->type->value === 'in' ? 'text-mint-700' : 'text-info-700' }}">{{ $t->type->value === 'in' ? '+' : '−' }}{{ number_format($t->quantity) }}</td>
                     <td class="text-right tabular-nums text-muted">{{ number_format($t->quantity_before) }} → {{ number_format($t->quantity_after) }}</td>
                     <td>{{ $t->user?->name ?? '—' }}</td>
                 </tr>

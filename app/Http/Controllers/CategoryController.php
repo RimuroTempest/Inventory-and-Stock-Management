@@ -18,7 +18,7 @@ class CategoryController extends Controller
 
     public function create(): View
     {
-        return view('categories.form', ['category' => new Category(['color' => '#F5B700'])]);
+        return view('categories.form', ['category' => new Category(['color' => '#3DB577'])]);
     }
 
     public function store(StoreCategoryRequest $request): RedirectResponse

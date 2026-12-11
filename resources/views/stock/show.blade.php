@@ -24,7 +24,7 @@
             </dl>
         </section>
 
-        <aside class="h-fit rounded-2xl p-6 shadow-card {{ $transaction->type->value === 'in' ? 'bg-mint-50' : 'bg-brand-50' }}">
+        <aside class="h-fit rounded-2xl p-6 shadow-card {{ $transaction->type->value === 'in' ? 'bg-mint-50' : 'bg-info-50' }}">
             <p class="text-sm font-semibold text-ink/70">Quantity</p>
             <p class="font-display text-5xl font-bold tabular-nums">{{ $transaction->type->value === 'in' ? '+' : '−' }}{{ number_format($transaction->quantity) }}</p>
             <hr class="my-4 border-ink/10">

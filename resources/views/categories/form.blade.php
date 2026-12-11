@@ -13,7 +13,7 @@
 
         <x-ui.input name="name" label="Name" :value="$category->name" required />
 
-        <div x-data="{ color: @js(old('color', $category->color ?: '#F5B700')) }">
+        <div x-data="{ color: @js(old('color', $category->color ?: '#3DB577')) }">
             <label for="color" class="mb-1.5 block text-sm font-semibold">Colour</label>
             <div class="flex items-center gap-3">
                 <input type="color" id="color" name="color" x-model="color"

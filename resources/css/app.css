@@ -8,26 +8,26 @@
 
 @theme {
     --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
 
-    /* Core palette */
-    --color-canvas: #EFF0F2;
-    --color-ink: #14171A;
-    --color-muted: #5F646B;
-    --color-line: #DADCE0;
+    /* Core palette: deep forest ink on a soft mint-white canvas */
+    --color-canvas: #F1F6F3;
+    --color-ink: #0E2B21;
+    --color-muted: #5A6A61;
+    --color-line: #D9E3DD;
 
-    /* Signal yellow: primary action + identity (ink text sits on it) */
-    --color-brand-50: #FFF8DD;
-    --color-brand-100: #FFEDA8;
-    --color-brand-500: #F5B700;
-    --color-brand-600: #DBA200;
-    --color-brand-700: #7A5900;
+    /* Green: primary action + identity (ink text sits on it) */
+    --color-brand-50: #E8F6EE;
+    --color-brand-100: #C9EBD8;
+    --color-brand-500: #3DB577;
+    --color-brand-600: #2D9A62;
+    --color-brand-700: #1A6B42;
 
     /* Teal: success / stock in */
-    --color-mint-50: #E6F5F3;
-    --color-mint-100: #C4E7E3;
-    --color-mint-500: #2FA89F;
-    --color-mint-700: #14655F;
+    --color-mint-50: #E4F4F3;
+    --color-mint-100: #C2E6E3;
+    --color-mint-500: #2BA7A0;
+    --color-mint-700: #13645F;
 
     /* Orange: warning / pending */
     --color-sun-50: #FCEFE3;
@@ -41,25 +41,27 @@
     --color-danger-700: #AE2D38;
     --color-danger-900: #8E232C;
 
-    /* Blue: informational */
-    --color-info-50: #E8EFF9;
+    /* Blue: informational / stock out */
+    --color-info-50: #E7EEF9;
     --color-info-500: #3F77C2;
     --color-info-700: #26559A;
 
-    /* Squarer corners and flat surfaces: the whole UI inherits these. */
-    --radius-lg: 0.25rem;
-    --radius-xl: 0.375rem;
-    --radius-2xl: 0.5rem;
-    --radius-3xl: 0.75rem;
-    --shadow-card: 0 0 #0000;
+    /* Softer, rounder surfaces */
+    --radius-lg: 0.625rem;
+    --radius-xl: 0.875rem;
+    --radius-2xl: 1.25rem;
+    --radius-3xl: 1.75rem;
+    --shadow-card: 0 1px 2px rgb(14 43 33 / 0.04), 0 10px 24px -14px rgb(14 43 33 / 0.18);
 }
 
 h1, h2, h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
 }
 
 body {
     background-color: var(--color-canvas);
+    background-image: radial-gradient(900px 500px at 100% 0%, #E1EFE6, transparent 70%);
+    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

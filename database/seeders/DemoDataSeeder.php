@@ -29,7 +29,7 @@ class DemoDataSeeder extends Seeder
             ]);
 
         $categories = collect([
-            ['Beverages', '#2FA89F'],
+            ['Beverages', '#2BA7A0'],
             ['Snacks', '#E8833A'],
             ['Office Supplies', '#5B6B7A'],
             ['Electronics', '#2F7FBF'],

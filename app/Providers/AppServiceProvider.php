@@ -7,7 +7,6 @@ use App\Services\DashboardService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -20,11 +19,6 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        
-        if (app()->environment('production')) {
-            URL::forceScheme('https');
-        }
-
         // Role check used by `can:admin` route middleware and @can('admin') in views.
         Gate::define('admin', fn (User $user) => $user->isAdmin());
 

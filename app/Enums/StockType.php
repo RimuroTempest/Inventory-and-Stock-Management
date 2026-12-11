@@ -19,7 +19,7 @@ enum StockType: string
     {
         return match ($this) {
             self::In => 'mint',
-            self::Out => 'brand',
+            self::Out => 'info',
         };
     }
 

@@ -26,3 +26,9 @@ BUGS FIXED
 - Back button after a failed submit left Save buttons disabled.
 - "New purchase order" from a supplier page did not preselect that supplier.
 - Product SKU/name are trimmed; a race on duplicate SKU no longer shows a 500 error.
+
+v3 - COLOUR REFRESH
+- Palette changed from yellow/black to deep forest green, fresh green and mint-white.
+- Headings and big numbers use the Fraunces serif (loaded from Google Fonts, no npm install needed).
+- Rounder cards and a soft shadow. Logo is now a green X tile.
+- Stock-out is now blue (stock-in stays teal) so the two never look alike.

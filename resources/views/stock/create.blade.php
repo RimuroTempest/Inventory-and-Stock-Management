@@ -18,7 +18,7 @@
             <x-heroicon-o-arrow-down-tray class="size-4" /> Stock in
         </a>
         <a href="{{ route('stock.create', array_filter(['type' => 'out', 'product' => $selected])) }}" role="tab" aria-selected="{{ $isIn ? 'false' : 'true' }}"
-           class="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold {{ ! $isIn ? 'bg-brand-500 text-ink' : 'text-ink/70 hover:bg-ink/5' }}">
+           class="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold {{ ! $isIn ? 'bg-info-500 text-white' : 'text-ink/70 hover:bg-ink/5' }}">
             <x-heroicon-o-arrow-up-tray class="size-4" /> Stock out
         </a>
     </div>
@@ -81,7 +81,7 @@
         </section>
 
         {{-- Live preview --}}
-        <aside class="h-fit rounded-2xl p-6 shadow-card {{ $isIn ? 'bg-mint-50' : 'bg-brand-50' }}">
+        <aside class="h-fit rounded-2xl p-6 shadow-card {{ $isIn ? 'bg-mint-50' : 'bg-info-50' }}">
             <h2 class="font-display text-lg font-bold">Stock preview</h2>
             <template x-if="current === null">
                 <p class="mt-2 text-sm text-ink/70">Choose a product to see its stock before and after this transaction.</p>

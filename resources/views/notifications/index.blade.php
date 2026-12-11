@@ -67,7 +67,7 @@
                 <a href="{{ route('stock.show', $t) }}" class="flex items-center justify-between gap-3 border-t border-line py-2.5 first:border-t-0">
                     <div><p class="text-sm font-semibold">{{ $t->type->label() }}: {{ $t->product->name }}</p>
                         <p class="text-xs text-muted">{{ $t->transacted_at->diffForHumans() }} · {{ $t->user?->name ?? 'System' }}</p></div>
-                    <span class="font-semibold tabular-nums {{ $t->type->value === 'in' ? 'text-mint-700' : 'text-brand-700' }}">{{ $t->type->value === 'in' ? '+' : '−' }}{{ number_format($t->quantity) }}</span>
+                    <span class="font-semibold tabular-nums {{ $t->type->value === 'in' ? 'text-mint-700' : 'text-info-700' }}">{{ $t->type->value === 'in' ? '+' : '−' }}{{ number_format($t->quantity) }}</span>
                 </a>
             @empty
                 <p class="text-sm text-muted">No inventory events yet.</p>

@@ -48,14 +48,14 @@
             </div>
             @forelse ($recent as $t)
                 <a href="{{ route('stock.show', $t) }}" class="flex items-center gap-3 border-t border-line py-3 first:border-t-0">
-                    <span class="grid size-9 shrink-0 place-items-center rounded-xl {{ $t->type->value === 'in' ? 'bg-mint-50 text-mint-700' : 'bg-brand-50 text-brand-700' }}">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-xl {{ $t->type->value === 'in' ? 'bg-mint-50 text-mint-700' : 'bg-info-50 text-info-700' }}">
                         @if ($t->type->value === 'in') <x-heroicon-o-arrow-down-tray class="size-5" /> @else <x-heroicon-o-arrow-up-tray class="size-5" /> @endif
                     </span>
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-sm font-semibold">{{ $t->product->name }}</p>
                         <p class="truncate text-xs text-muted">{{ $t->reference_no }} · {{ $t->user?->name ?? 'System' }} · {{ $t->transacted_at->diffForHumans() }}</p>
                     </div>
-                    <p class="font-display text-lg font-bold tabular-nums {{ $t->type->value === 'in' ? 'text-mint-700' : 'text-brand-700' }}">
+                    <p class="font-display text-lg font-bold tabular-nums {{ $t->type->value === 'in' ? 'text-mint-700' : 'text-info-700' }}">
                         {{ $t->type->value === 'in' ? '+' : '−' }}{{ number_format($t->quantity) }}
                     </p>
                 </a>
@@ -102,15 +102,15 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: d.labels,
                 datasets: [
-                    { type: 'bar', label: 'Stock in', data: d.in, backgroundColor: '#2FA89F', borderRadius: 2, order: 2 },
-                    { type: 'bar', label: 'Stock out', data: d.out, backgroundColor: '#F5B700', borderRadius: 2, order: 2 },
-                    { type: 'line', label: 'Net change', data: d.net, borderColor: '#14171A', backgroundColor: '#14171A', borderWidth: 2, pointRadius: 0, tension: 0.3, order: 1 },
+                    { type: 'bar', label: 'Stock in', data: d.in, backgroundColor: '#2BA7A0', borderRadius: 4, order: 2 },
+                    { type: 'bar', label: 'Stock out', data: d.out, backgroundColor: '#4C7FC4', borderRadius: 4, order: 2 },
+                    { type: 'line', label: 'Net change', data: d.net, borderColor: '#0E2B21', backgroundColor: '#0E2B21', borderWidth: 2, pointRadius: 0, tension: 0.3, order: 1 },
                 ],
             },
             options: {
                 responsive: true, maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
-                scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: true, grid: { color: '#E5E5E7' } } },
+                scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: true, grid: { color: '#E1E9E4' } } },
                 plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } },
             },
         });
