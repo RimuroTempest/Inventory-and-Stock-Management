@@ -25,6 +25,7 @@ class StockTransactionController extends Controller
                         ->orWhereHas('product', fn ($p) => $p->search($term));
                 });
             })
+            ->when($request->filled('product_id'), fn ($q) => $q->where('product_id', $request->integer('product_id')))
             ->when(in_array($request->string('type')->toString(), ['in', 'out'], true), fn ($q) => $q->where('type', $request->string('type')->toString()))
             ->when($request->filled('from'), fn ($q) => $q->whereDate('transacted_at', '>=', $request->string('from')->toString()))
             ->when($request->filled('to'), fn ($q) => $q->whereDate('transacted_at', '<=', $request->string('to')->toString()))
@@ -34,6 +35,7 @@ class StockTransactionController extends Controller
 
         return view('stock.index', [
             'transactions' => $transactions,
+            'filteredProduct' => $request->filled('product_id') ? Product::find($request->integer('product_id')) : null,
             'todayIn' => (int) StockTransaction::where('type', 'in')->whereDate('transacted_at', today())->sum('quantity'),
             'todayOut' => (int) StockTransaction::where('type', 'out')->whereDate('transacted_at', today())->sum('quantity'),
         ]);
@@ -54,6 +56,26 @@ class StockTransactionController extends Controller
     {
         $data = $request->validated();
         $type = StockType::from($data['type']);
+
+        // Guard against double entry: same user, product, type and quantity within two minutes.
+        if (! $request->boolean('confirm_duplicate')) {
+            $recent = StockTransaction::query()
+                ->where('product_id', $data['product_id'])
+                ->where('type', $type->value)
+                ->where('quantity', (int) $data['quantity'])
+                ->where('user_id', $request->user()->id)
+                ->where('created_at', '>=', now()->subMinutes(2))
+                ->latest('id')
+                ->first();
+
+            if ($recent) {
+                return back()->withInput()->with('possible_duplicate', [
+                    'id' => $recent->id,
+                    'reference' => $recent->reference_no,
+                    'at' => $recent->created_at->format('g:i A'),
+                ]);
+            }
+        }
 
         $options = [
             'remarks' => $data['remarks'] ?? null,

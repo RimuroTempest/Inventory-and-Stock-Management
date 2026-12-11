@@ -32,9 +32,7 @@
 
     <div class="flex items-center justify-between px-5 py-6">
         <div class="flex items-center gap-3">
-            <span class="grid size-10 place-items-center rounded-xl bg-brand-500 text-ink">
-                <x-heroicon-o-archive-box class="size-6" />
-            </span>
+            <x-ui.logo class="size-10 shrink-0" />
             <div class="leading-tight">
                 <p class="font-display text-base font-bold">{{ config('app.name') }}</p>
                 <p class="text-xs text-white/60">Stock management</p>

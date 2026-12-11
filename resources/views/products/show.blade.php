@@ -59,7 +59,7 @@
             <section class="rounded-2xl border border-line bg-white p-6 shadow-card">
                 <div class="mb-3 flex items-end justify-between">
                     <h2 class="font-display text-xl font-bold">Recent transactions</h2>
-                    <a href="{{ route('stock.index', ['q' => $product->sku]) }}" class="text-sm font-semibold text-brand-700 hover:underline">Full history</a>
+                    <a href="{{ route('stock.index', ['product_id' => $product->id]) }}" class="text-sm font-semibold text-brand-700 hover:underline">Full history</a>
                 </div>
                 @forelse ($transactions as $t)
                     <a href="{{ route('stock.show', $t) }}" class="flex items-center justify-between gap-3 border-t border-line py-2.5 first:border-t-0">

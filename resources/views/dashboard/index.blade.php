@@ -102,9 +102,9 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: d.labels,
                 datasets: [
-                    { type: 'bar', label: 'Stock in', data: d.in, backgroundColor: '#35B9B0', borderRadius: 4, order: 2 },
-                    { type: 'bar', label: 'Stock out', data: d.out, backgroundColor: '#F47F83', borderRadius: 4, order: 2 },
-                    { type: 'line', label: 'Net change', data: d.net, borderColor: '#17191D', backgroundColor: '#17191D', borderWidth: 2, pointRadius: 0, tension: 0.3, order: 1 },
+                    { type: 'bar', label: 'Stock in', data: d.in, backgroundColor: '#2FA89F', borderRadius: 2, order: 2 },
+                    { type: 'bar', label: 'Stock out', data: d.out, backgroundColor: '#F5B700', borderRadius: 2, order: 2 },
+                    { type: 'line', label: 'Net change', data: d.net, borderColor: '#14171A', backgroundColor: '#14171A', borderWidth: 2, pointRadius: 0, tension: 0.3, order: 1 },
                 ],
             },
             options: {

@@ -70,9 +70,12 @@ class Product extends Model
             return $query;
         }
 
-        return $query->where(function (Builder $q) use ($term) {
-            $q->where('name', 'like', "%{$term}%")
-                ->orWhere('sku', 'like', "%{$term}%");
+        // Escape LIKE wildcards so searching for "50%" or "A_1" matches literally.
+        $like = '%'.addcslashes($term, '%_\\').'%';
+
+        return $query->where(function (Builder $q) use ($like) {
+            $q->where('name', 'like', $like)
+                ->orWhere('sku', 'like', $like);
         });
     }
 

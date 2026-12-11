@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Services\ReportService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
@@ -23,12 +24,20 @@ class ReportController extends Controller
         $meta = ReportService::TYPES[$type];
 
         // Date-based reports default to the last 30 days until the user changes the range.
+        $from = $this->cleanDate($request->query('from')) ?? ($meta['dates'] ? now()->subDays(29)->toDateString() : null);
+        $to = $this->cleanDate($request->query('to')) ?? ($meta['dates'] ? now()->toDateString() : null);
+
+        // A reversed range would always be empty, so put the dates in order.
+        if ($from && $to && $from > $to) {
+            [$from, $to] = [$to, $from];
+        }
+
         $filters = [
-            'from' => $request->query('from', $meta['dates'] ? now()->subDays(29)->toDateString() : null),
-            'to' => $request->query('to', $meta['dates'] ? now()->toDateString() : null),
-            'product_id' => $request->query('product_id'),
-            'category_id' => $request->query('category_id'),
-            'q' => $request->query('q'),
+            'from' => $meta['dates'] ? $from : null,
+            'to' => $meta['dates'] ? $to : null,
+            'product_id' => $this->cleanId($request->query('product_id')),
+            'category_id' => $this->cleanId($request->query('category_id')),
+            'q' => is_string($request->query('q')) ? trim($request->query('q')) : null,
         ];
 
         $report = $reports->build($type, $filters);
@@ -45,6 +54,25 @@ class ReportController extends Controller
             'products' => Product::orderBy('name')->get(['id', 'sku', 'name']),
             'categories' => Category::orderBy('name')->get(['id', 'name']),
         ]);
+    }
+
+    /** Accepts only a real Y-m-d date; anything else (including arrays) is ignored. */
+    protected function cleanDate(mixed $value): ?string
+    {
+        if (! is_string($value) || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+            return null;
+        }
+
+        try {
+            return Carbon::createFromFormat('!Y-m-d', $value)->toDateString() === $value ? $value : null;
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    protected function cleanId(mixed $value): ?string
+    {
+        return is_string($value) && ctype_digit($value) ? $value : null;
     }
 
     protected function csv(string $type, array $report): StreamedResponse

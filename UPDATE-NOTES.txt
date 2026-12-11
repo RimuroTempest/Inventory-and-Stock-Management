@@ -1,0 +1,28 @@
+GROUP 7 INVENTORY - UPDATE (v2)
+================================
+Extract over your project (replace files), then:
+
+  php artisan optimize:clear
+  npm install        (only if the build complains; nothing new is required)
+  npm run build      (or keep `composer run dev` running)
+
+No database changes. Do NOT run migrate:fresh.
+Optional but recommended: in .env set  APP_TIMEZONE=Asia/Manila  so times show in local time.
+
+NEW
+- Adding a product that already exists now warns you. Same SKU: you can only add the
+  quantity to the existing product. Same name, different SKU: add to existing, or confirm
+  it is a different product.
+- Stock in/out warns if you submit the same product + quantity again within 2 minutes.
+- New X logo (sidebar, login, browser tab). Flatter, squarer UI with a yellow/ink/teal palette.
+
+BUGS FIXED
+- Deactivated users stayed signed in until they logged out. They are now signed out on next click.
+- DemoDataSeeder created an extra admin@group7.test user if your admin used another email.
+- Editing a draft purchase order silently blanked any product that had since been set inactive.
+- "Full history" on a product matched other products with similar SKUs. Now filters by product.
+- Report date filters accepted garbage/arrays (500 error) and reversed ranges returned nothing.
+- Searching with % or _ acted as a wildcard.
+- Back button after a failed submit left Save buttons disabled.
+- "New purchase order" from a supplier page did not preselect that supplier.
+- Product SKU/name are trimmed; a race on duplicate SKU no longer shows a 500 error.

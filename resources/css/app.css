@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/plus-jakarta-sans';
-@import '@fontsource-variable/bricolage-grotesque';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -9,45 +8,54 @@
 
 @theme {
     --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Bricolage Grotesque Variable', 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
+    --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
     /* Core palette */
-    --color-canvas: #F6ECF7;
-    --color-ink: #17191D;
-    --color-muted: #6B6B73;
-    --color-line: #E5E5E7;
+    --color-canvas: #EFF0F2;
+    --color-ink: #14171A;
+    --color-muted: #5F646B;
+    --color-line: #DADCE0;
 
-    /* Coral: primary action + identity */
-    --color-brand-50: #FEF1F1;
-    --color-brand-100: #FDDEDF;
-    --color-brand-500: #F47F83;
-    --color-brand-600: #E8656A;
-    --color-brand-700: #C9434A;
+    /* Signal yellow: primary action + identity (ink text sits on it) */
+    --color-brand-50: #FFF8DD;
+    --color-brand-100: #FFEDA8;
+    --color-brand-500: #F5B700;
+    --color-brand-600: #DBA200;
+    --color-brand-700: #7A5900;
 
-    /* Teal: success */
-    --color-mint-50: #E7F7F6;
-    --color-mint-100: #C7EDEA;
-    --color-mint-500: #35B9B0;
-    --color-mint-700: #166F69;
+    /* Teal: success / stock in */
+    --color-mint-50: #E6F5F3;
+    --color-mint-100: #C4E7E3;
+    --color-mint-500: #2FA89F;
+    --color-mint-700: #14655F;
 
-    /* Amber: warning / pending */
-    --color-sun-50: #FEF6E3;
-    --color-sun-100: #FCE7B8;
-    --color-sun-500: #F3B84F;
-    --color-sun-700: #85580A;
+    /* Orange: warning / pending */
+    --color-sun-50: #FCEFE3;
+    --color-sun-100: #F8D9BC;
+    --color-sun-500: #E8833A;
+    --color-sun-700: #8F430A;
 
     /* Red: errors / critical */
-    --color-danger-50: #FDECEE;
-    --color-danger-500: #DC4A56;
-    --color-danger-700: #B3303B;
+    --color-danger-50: #FBEBEC;
+    --color-danger-500: #D8434F;
+    --color-danger-700: #AE2D38;
     --color-danger-900: #8E232C;
 
     /* Blue: informational */
-    --color-info-50: #EBF0FE;
-    --color-info-500: #4C7BF4;
-    --color-info-700: #2F55C4;
+    --color-info-50: #E8EFF9;
+    --color-info-500: #3F77C2;
+    --color-info-700: #26559A;
 
-    --shadow-card: 0 1px 2px rgb(23 25 29 / 0.04);
+    /* Squarer corners and flat surfaces: the whole UI inherits these. */
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.375rem;
+    --radius-2xl: 0.5rem;
+    --radius-3xl: 0.75rem;
+    --shadow-card: 0 0 #0000;
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.015em;
 }
 
 body {

@@ -6,12 +6,12 @@
 <div class="grid min-h-screen lg:grid-cols-2">
     {{-- Brand panel --}}
     <div class="relative hidden overflow-hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <span class="absolute -right-24 -top-24 size-96 rounded-full bg-brand-500/20"></span>
-        <span class="absolute -bottom-32 left-10 size-80 rounded-full bg-mint-500/15"></span>
+        {{-- Oversized X, cropped by the panel edge --}}
+        <svg class="pointer-events-none absolute -bottom-24 -right-24 size-[28rem] text-white/[0.06]" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M6 6L34 34M34 6L6 34" stroke="currentColor" stroke-width="7" stroke-linecap="square"/>
+        </svg>
         <div class="relative flex items-center gap-3">
-            <span class="grid size-11 place-items-center rounded-xl bg-brand-500 text-ink">
-                <x-heroicon-o-archive-box class="size-6" />
-            </span>
+            <x-ui.logo class="size-11" />
             <span class="font-display text-xl font-bold">{{ config('app.name') }}</span>
         </div>
         <div class="relative">
@@ -25,9 +25,7 @@
     <div class="flex items-center justify-center p-6">
         <div class="w-full max-w-sm">
             <div class="mb-8 flex items-center gap-3 lg:hidden">
-                <span class="grid size-10 place-items-center rounded-xl bg-brand-500 text-ink">
-                    <x-heroicon-o-archive-box class="size-6" />
-                </span>
+                <x-ui.logo class="size-10" />
                 <span class="font-display text-lg font-bold">{{ config('app.name') }}</span>
             </div>
 

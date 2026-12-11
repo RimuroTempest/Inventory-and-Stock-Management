@@ -20,7 +20,13 @@
         </div>
     </div>
 
+    @if ($filteredProduct)
+        <p class="mb-3 text-sm text-ink/80">Showing history for <strong>{{ $filteredProduct->name }}</strong>
+            (<a class="font-semibold underline" href="{{ route('stock.index') }}">clear</a>)</p>
+    @endif
+
     <x-ui.search placeholder="Search reference, product or SKU" class="mb-5">
+        @if ($filteredProduct)<input type="hidden" name="product_id" value="{{ $filteredProduct->id }}">@endif
         <x-ui.select name="type">
             <option value="">In and out</option>
             <option value="in" @selected(request('type') === 'in')>Stock in</option>

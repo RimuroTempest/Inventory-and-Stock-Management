@@ -26,3 +26,15 @@ document.addEventListener('submit', (event) => {
         });
     }, 0);
 });
+
+// Going Back to a form restores it from cache with its buttons still disabled. Re-enable them.
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) {
+        return;
+    }
+
+    document.querySelectorAll('[type="submit"][aria-busy], [type="submit"]:disabled').forEach((button) => {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+    });
+});

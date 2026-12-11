@@ -40,6 +40,22 @@
         <input type="hidden" name="type" value="{{ $type->value }}">
 
         <section class="space-y-5 rounded-2xl border border-line bg-white p-6 shadow-card lg:col-span-2">
+            @if (session('possible_duplicate'))
+                @php $dup = session('possible_duplicate'); @endphp
+                <div role="alert" class="rounded-xl border border-l-4 border-line border-l-brand-500 bg-brand-50 p-4">
+                    <p class="font-semibold">This looks like a repeat entry</p>
+                    <p class="mt-1 text-sm text-ink/80">
+                        You already recorded the same product and quantity at {{ $dup['at'] }}
+                        (<a class="font-semibold underline" target="_blank" rel="noopener" href="{{ route('stock.show', $dup['id']) }}">{{ $dup['reference'] }}</a>).
+                        If this is a second, separate movement, confirm below.
+                    </p>
+                    <button type="submit" name="confirm_duplicate" value="1"
+                            class="mt-3 inline-flex items-center rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-ink/85">
+                        Record it again
+                    </button>
+                </div>
+            @endif
+
             <x-ui.select name="product_id" label="Product" x-model="product" required>
                 <option value="">Choose a product…</option>
                 @foreach ($products as $p)

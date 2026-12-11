@@ -10,7 +10,7 @@
         <x-ui.button href="{{ route('suppliers.edit', $supplier) }}" variant="secondary">Edit</x-ui.button>
     @endcan
     @if ($supplier->status->value === 'active')
-        <x-ui.button href="{{ route('purchase-orders.create') }}"><x-heroicon-o-plus class="size-4" /> New purchase order</x-ui.button>
+        <x-ui.button href="{{ route('purchase-orders.create', ['supplier' => $supplier->id]) }}"><x-heroicon-o-plus class="size-4" /> New purchase order</x-ui.button>
     @endif
 @endsection
 

@@ -38,9 +38,12 @@ class PurchaseOrderController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('purchase-orders.form', $this->formData(new PurchaseOrder(['order_date' => today()])));
+        return view('purchase-orders.form', $this->formData(new PurchaseOrder([
+            'order_date' => today(),
+            'supplier_id' => $request->integer('supplier') ?: null,
+        ])));
     }
 
     public function store(PurchaseOrderRequest $request): RedirectResponse
@@ -120,7 +123,16 @@ class PurchaseOrderController extends Controller
         return [
             'order' => $order,
             'suppliers' => Supplier::where('status', 'active')->orWhere('id', $order->supplier_id)->orderBy('name')->get(),
-            'products' => Product::active()->orderBy('name')->get(['id', 'sku', 'name', 'cost_price']),
+            // Keep products already on this draft even if they were deactivated since,
+            // otherwise the dropdown would silently blank them out on save.
+            'products' => Product::query()
+                ->where(function ($q) use ($order) {
+                    $q->active();
+                    if ($order->exists) {
+                        $q->orWhereIn('id', $order->items->pluck('product_id'));
+                    }
+                })
+                ->orderBy('name')->get(['id', 'sku', 'name', 'cost_price']),
         ];
     }
 }

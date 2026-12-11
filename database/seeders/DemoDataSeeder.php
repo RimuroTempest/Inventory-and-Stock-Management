@@ -20,14 +20,19 @@ class DemoDataSeeder extends Seeder
 {
     public function run(StockService $stock, PurchaseOrderService $orders): void
     {
-        $admin = User::where('email', 'admin@group7.test')->first()
-            ?? User::factory()->create(['email' => 'admin@group7.test', 'role' => User::ROLE_ADMIN]);
+        // Use whichever admin already exists. (Looking up one hard-coded email used to create
+        // a second, unwanted admin account whenever the real admin had a different email.)
+        $admin = User::where('role', User::ROLE_ADMIN)->where('is_active', true)->orderBy('id')->first()
+            ?? User::create([
+                'name' => 'Group 7 Admin', 'email' => 'Admin@gmail.com', 'password' => 'group7password',
+                'role' => User::ROLE_ADMIN, 'is_active' => true,
+            ]);
 
         $categories = collect([
-            ['Beverages', '#35B9B0'],
-            ['Snacks', '#F3B84F'],
-            ['Office Supplies', '#4C7BF4'],
-            ['Electronics', '#F47F83'],
+            ['Beverages', '#2FA89F'],
+            ['Snacks', '#E8833A'],
+            ['Office Supplies', '#5B6B7A'],
+            ['Electronics', '#2F7FBF'],
             ['Cleaning', '#8E6CCF'],
         ])->mapWithKeys(fn ($c) => [$c[0] => Category::firstOrCreate(
             ['name' => $c[0]],
