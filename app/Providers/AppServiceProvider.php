@@ -20,8 +20,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Render serves the site over HTTPS behind a proxy; without this, CSS/JS links
-        // can be generated as http:// and the browser blocks them.
+        
         if (app()->environment('production')) {
             URL::forceScheme('https');
         }
