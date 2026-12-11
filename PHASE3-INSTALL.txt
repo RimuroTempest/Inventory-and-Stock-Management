@@ -1,0 +1,62 @@
+PHASE 3 - DESIGN FOUNDATION
+===========================
+
+Files in this zip (extract into C:\laragon\www\webapplication, same folder structure):
+
+  MODIFIED (replaces your current file, so back up first / commit with git):
+    resources/css/app.css
+    resources/js/app.js
+    routes/web.php
+
+  NEW:
+    app/Http/Controllers/DashboardController.php
+    resources/views/layouts/app.blade.php
+    resources/views/partials/sidebar.blade.php
+    resources/views/dashboard/index.blade.php
+    resources/views/components/ui/*.blade.php  (button, input, select, search, badge,
+        stat-card, table, pagination, modal, confirm, empty-state, alert, spinner, toast)
+
+STEPS (PowerShell, project root)
+--------------------------------
+0. Restore point:
+     git init; git add .; git commit -m "Before phase 3"     (skip if already a repo)
+
+1. Extract the zip into the project folder, choose "Replace" for the 3 modified files.
+
+2. Install front-end packages:
+     composer require blade-ui-kit/blade-heroicons
+     npm install alpinejs chart.js @fontsource-variable/plus-jakarta-sans @fontsource-variable/bricolage-grotesque
+     npm install
+
+3. Switch to MySQL. Create an empty database in Laragon (HeidiSQL), e.g. group7_inventory,
+   then edit .env (NOT .env.example):
+     APP_NAME="Group 7 Inventory"
+     APP_TIMEZONE=Asia/Manila
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=group7_inventory
+     DB_USERNAME=root
+     DB_PASSWORD=
+
+   Also open config/app.php and set:  'timezone' => env('APP_TIMEZONE', 'Asia/Manila'),
+   (only if it does not already read APP_TIMEZONE)
+
+4. Create the tables Laravel needs (users, sessions, cache, jobs):
+     php artisan migrate
+   This only creates tables in the new empty database. It does not touch anything else.
+
+5. Clear caches and run:
+     php artisan optimize:clear
+     composer run dev        (or: php artisan serve  +  npm run dev in a second terminal)
+
+6. Open http://localhost:8000  ->  redirects to /dashboard.
+
+EXPECTED RESULT
+---------------
+Dark charcoal sidebar, coral logo, lavender background, six stat cards showing "-"
+(no data yet), four empty-state panels. Only "Dashboard" is clickable in the sidebar;
+other items show "Soon" and unlock automatically when their routes exist.
+On phones the sidebar slides in from a menu button.
+
+Send me a screenshot or any error text.

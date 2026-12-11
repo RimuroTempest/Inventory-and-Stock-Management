@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque Variable', 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
+
+    /* Core palette */
+    --color-canvas: #F6ECF7;
+    --color-ink: #17191D;
+    --color-muted: #6B6B73;
+    --color-line: #E5E5E7;
+
+    /* Coral: primary action + identity */
+    --color-brand-50: #FEF1F1;
+    --color-brand-100: #FDDEDF;
+    --color-brand-500: #F47F83;
+    --color-brand-600: #E8656A;
+    --color-brand-700: #C9434A;
+
+    /* Teal: success */
+    --color-mint-50: #E7F7F6;
+    --color-mint-100: #C7EDEA;
+    --color-mint-500: #35B9B0;
+    --color-mint-700: #166F69;
+
+    /* Amber: warning / pending */
+    --color-sun-50: #FEF6E3;
+    --color-sun-100: #FCE7B8;
+    --color-sun-500: #F3B84F;
+    --color-sun-700: #85580A;
+
+    /* Red: errors / critical */
+    --color-danger-50: #FDECEE;
+    --color-danger-500: #DC4A56;
+    --color-danger-700: #B3303B;
+    --color-danger-900: #8E232C;
+
+    /* Blue: informational */
+    --color-info-50: #EBF0FE;
+    --color-info-500: #4C7BF4;
+    --color-info-700: #2F55C4;
+
+    --shadow-card: 0 1px 2px rgb(23 25 29 / 0.04);
+}
+
+body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+}
+
+/* Print-friendly reports: hide navigation and controls, white background. */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-flat {
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+}

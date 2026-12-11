@@ -1,0 +1,47 @@
+GROUP 7 INVENTORY SYSTEM - COMPLETE BUILD
+==========================================
+
+Extract this zip into C:\laragon\www\webapplication (replace files when asked).
+It is built on top of the Phase 3 files you already installed.
+
+STEPS (PowerShell, from the project root)
+-----------------------------------------
+1. Restore point first:
+     git add .
+     git commit -m "Before full build"
+
+2. Extract:
+     Expand-Archive -Path "$env:USERPROFILE\Downloads\Group7-Inventory-Complete.zip" -DestinationPath . -Force
+
+3. Remove the empty stub files you generated earlier (they are replaced or unused):
+     Remove-Item app\Policies\CategoryPolicy.php -ErrorAction SilentlyContinue
+
+4. Rebuild the database from scratch.
+   THIS DROPS ALL TABLES IN group7_inventory. That is safe right now because the
+   database only holds the empty default Laravel tables plus the placeholder
+   categories table. Do NOT use migrate:fresh once you have real data.
+     php artisan migrate:fresh --seed
+
+5. (Optional) load clearly-labelled SAMPLE data so every screen has something to show:
+     php artisan db:seed --class=DemoDataSeeder
+
+6. Build and run:
+     php artisan optimize:clear
+     composer run dev
+
+7. Open http://localhost:8000 and sign in:
+     Admin:  admin@group7.test   /  password
+     Staff:  staff@group7.test   /  password
+   Change both passwords in Settings after the first login.
+
+WHAT EACH ROLE CAN DO
+---------------------
+Admin: everything, including adding/editing/deleting products, categories, suppliers,
+       approving or cancelling purchase orders, and managing users.
+Staff: view everything, record stock in/out, create and submit draft purchase orders,
+       receive approved orders, view reports.
+
+IF SOMETHING BREAKS
+-------------------
+Send the full error text (and the URL you were on). Laravel's error page shows the
+file and line. Check storage\logs\laravel.log for the latest entry too.
