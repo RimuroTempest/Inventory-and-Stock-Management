@@ -7,10 +7,7 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Creates the first accounts only. No inventory data.
-     * CHANGE THESE PASSWORDS after the first login (Settings > Password).
-     */
+   
     public function run(): void
     {
         User::firstOrCreate(

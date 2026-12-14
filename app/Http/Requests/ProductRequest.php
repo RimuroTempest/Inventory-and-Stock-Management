@@ -12,7 +12,6 @@ class ProductRequest extends FormRequest
         return true;
     }
 
-    /** Tidy whitespace so "Bottled  Water " and "Bottled Water" are recognised as the same product. */
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -27,8 +26,7 @@ class ProductRequest extends FormRequest
         $id = $this->route('product')?->id;
 
         return [
-            // When creating, ProductController checks for an existing SKU itself so it can offer
-            // to merge stock. The database unique index remains the final safety net.
+            
             'sku' => $creating
                 ? ['required', 'string', 'max:50']
                 : ['required', 'string', 'max:50', Rule::unique('products', 'sku')->ignore($id)],

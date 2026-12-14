@@ -86,10 +86,7 @@ class PurchaseOrderService
         );
     }
 
-    /**
-     * Receive items. $quantities is [purchase_order_item_id => quantity received now].
-     * Quantities can never exceed what is still outstanding, so an order can't be received twice.
-     */
+   /** recieved items */
     public function receive(PurchaseOrder $order, array $quantities, User $user): void
     {
         DB::transaction(function () use ($order, $quantities, $user) {

@@ -10,12 +10,7 @@ use App\Services\PurchaseOrderService;
 use App\Services\StockService;
 use Illuminate\Database\Seeder;
 
-/**
- * SAMPLE DATA FOR TESTING ONLY.
- * Run manually with:  php artisan db:seed --class=DemoDataSeeder
- * Everything goes through the real services, so stock levels and the
- * transaction ledger stay consistent. Remarks are tagged "Sample data".
- */
+
 class DemoDataSeeder extends Seeder
 {
     public function run(StockService $stock, PurchaseOrderService $orders): void

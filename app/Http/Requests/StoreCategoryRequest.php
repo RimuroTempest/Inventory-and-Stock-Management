@@ -10,7 +10,7 @@ class StoreCategoryRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // role is enforced by the `can:admin` route middleware
+        return true; 
     }
 
     public function rules(): array
